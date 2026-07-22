@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPulse | Weather Forecast</title>
+  <!-- Google Fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- App Wrapper for centering content vertically and horizontally -->
+  <main class="app-container">
+
+    <!-- Header Section -->
+    <header class="app-header">
+      <h1 class="app-title">SkyPulse</h1>
+      <p class="app-subtitle">Check the current weather around the world</p>
+    </header>
+
+    <!-- Search Form Section -->
+    <!-- Using a <form> allows users to submit by clicking the button OR pressing "Enter" on their keyboard -->
+    <form id="searchForm" class="search-box">
+      <div class="input-wrapper">
+        <!-- Input field for the user to type a city name -->
+        <input 
+          type="text" 
+          id="cityInput" 
+          class="search-input" 
+          placeholder="Enter city name (e.g. London, Tokyo)..." 
+          autocomplete="off"
+          required
+        />
+        <!-- Clear button to quickly clear input -->
+        <button type="button" id="clearBtn" class="clear-btn" aria-label="Clear input">&times;</button>
+      </div>
+      
+      <!-- Search Submit Button -->
+      <button type="submit" class="search-btn">
+        <span class="btn-text">Search</span>
+        <span class="btn-icon">🔍</span>
+      </button>
+    </form>
+
+    <!-- Weather Display Card -->
+    <!-- This card shows the weather information after searching -->
+    <section id="weatherCard" class="weather-card">
+      
+      <!-- Top header of the card: City Name and Country/Region -->
+      <div class="card-header">
+        <div>
+          <h2 id="cityName" class="city-name">London</h2>
+          <p id="weatherDate" class="weather-date">Wednesday, July 22</p>
+        </div>
+        <!-- Temperature Unit Toggle Button (°C / °F) -->
+        <button id="unitToggleBtn" class="unit-toggle" title="Toggle °C / °F">°C</button>
+      </div>
+
+      <!-- Main weather display: Large Icon, Temperature, and Weather Condition text -->
+      <div class="weather-main">
+        <!-- Weather Emoji / Icon -->
+        <div id="weatherIcon" class="weather-icon">⛅</div>
+        
+        <div class="temp-wrapper">
+          <!-- Main Temperature Reading -->
+          <span id="tempValue" class="temp-value">22</span>
+          <span id="tempUnit" class="temp-unit">°C</span>
+        </div>
+
+        <!-- Weather Condition Description -->
+        <p id="weatherCondition" class="weather-condition">Partly Cloudy</p>
+      </div>
+
+      <!-- Extra Weather Metrics (RealFeel, Humidity, Wind Speed) -->
+      <div class="weather-details">
+        
+        <div class="detail-item">
+          <span class="detail-icon">🌡️</span>
+          <div class="detail-info">
+            <span class="detail-label">Feels Like</span>
+            <span id="feelsLike" class="detail-value">24°C</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">💧</span>
+          <div class="detail-info">
+            <span class="detail-label">Humidity</span>
+            <span id="humidity" class="detail-value">65%</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon">💨</span>
+          <div class="detail-info">
+            <span class="detail-label">Wind Speed</span>
+            <span id="windSpeed" class="detail-value">12 km/h</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="app-footer">
+      <p>💡 <em>Note: Currently showing demo data for learning purposes.</em></p>
+    </footer>
+
+  </main>
+
+  <!-- JavaScript file inclusion -->
+  <script src="script.js"></script>
+</body>
+</html>
